@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>mascot-film dev</title>
+    <style>
+      html, body { margin: 0; background: #000; overflow: hidden; }
+      canvas { display: block; }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script type="module">
+      const q = new URLSearchParams(location.search);
+      const w = +(q.get('w') || 1920), h = +(q.get('h') || 1080);
+      const c = document.getElementById('c');
+      c.width = w; c.height = h;
+      c.style.width = w + 'px'; c.style.height = h + 'px';
+      try {
+        const { createFilm } = await import('./src/main.js');
+        const film = createFilm(c, { width: w, height: h, mode: q.get('scene') || 'film', fps: +(q.get('fps') || 60), motionBlur: +(q.get('mb') || 0) });
+        window.__film = film;
+        const gl = film.stage.renderer.getContext();
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        window.__gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : 'unknown';
+        film.renderAt(0);
+        window.__ready = true;
+      } catch (e) {
+        window.__error = String(e && e.stack || e);
+        console.error(e);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "out": "../mascot-film-masters/master_lossless.mkv",
+  "frames": 3600,
+  "fps": 60,
+  "motionBlur": 8,
+  "lossless": true,
+  "shutter": 0.5,
+  "workers": 3,
+  "crf": "16",
+  "preset": "slow",
+  "audio": null,
+  "renderer": "/Users/wisewong/.cache/hyperframes/chrome/chrome-headless-shell/mac_arm-152.0.7977.30/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+  "seconds": 640.9,
+  "ffmpeg": "-y -hide_banner -loglevel error -stats_period 5 -f image2pipe -framerate 60 -c:v png -i - -c:v libx264rgb -preset ultrafast -qp 0 -pix_fmt rgb24 -t 60 /Users/wisewong/Documents/Developer/minimax-ttt/mascot-film-masters/master_lossless.mkv"
+}

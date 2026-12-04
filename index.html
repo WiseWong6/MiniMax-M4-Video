@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Resonance</title>
+    <script src="./vendor/gsap/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #000;
+      }
+      #stage {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+    </script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="60" data-fps="60">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+      <audio id="score" src="assets/audio/score.mp3" data-start="0" data-duration="60" data-track-index="0" data-volume="1"></audio>
+    </div>
+    <script type="module">
+      import { createFilm } from './src/main.js';
+      // ?mb=<sub-frames> and ?fps=<rate> override the defaults (scripts/render.mjs uses them; the HyperFrames
+      // renderer leaves them at the film's own settings: 60 fps with 8-sample motion blur).
+      const q = new URLSearchParams(location.search);
+      const film = createFilm(document.getElementById('stage'), { width: 1920, height: 1080, fps: +(q.get('fps') || 60), motionBlur: q.has('mb') ? +q.get('mb') : 8 });
+      window.__film = film;
+      // The picture is a pure function of time (three.js scene driven by hf-seek); the timeline only
+      // gives the runtime a seekable object of the same length.
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 60, ease: 'none' });
+      window.__timelines['main'] = tl;
+      window.addEventListener('hf-seek', (e) => film.renderAt(e.detail.time));
+      film.renderAt(window.__hfThreeTime || 0);
+    </script>
+  </body>
+</html>
