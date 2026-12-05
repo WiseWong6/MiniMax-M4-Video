@@ -1,4 +1,9 @@
 .DS_Store
 .hyperframes/
 node_modules/
+
+# 最终成片（可由 scripts/render.mjs 重新渲染）
+renders/*.mp4
 renders/*.mkv
+renders/*.mov
+renders/*.webm
