@@ -7,3 +7,7 @@ renders/*.mp4
 renders/*.mkv
 renders/*.mov
 renders/*.webm
+
+# Mixkit 原始音频（许可不允许随源码再分发，用 node scripts/fetch-audio.mjs 取回）
+assets/audio/music/
+assets/audio/sfx/
