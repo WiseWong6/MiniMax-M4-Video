@@ -4,7 +4,8 @@
 // The raw files (assets/audio/music/*.mp3, assets/audio/sfx/*.wav) are not tracked in git: the Mixkit
 // licences do not allow redistributing the items on their own or together with source files. A fresh
 // clone therefore has to fetch them once from the download_url recorded for every item in the manifest
-// (the manifest, the cue sheet and the built soundtrack stay in the repository).
+// (the manifest and the cue sheet stay in the repository; the mixes built from these files are not
+// tracked either).
 //
 //   node scripts/fetch-audio.mjs            download what is missing
 //   node scripts/fetch-audio.mjs --check    only report what is missing (exit 1 if anything is)

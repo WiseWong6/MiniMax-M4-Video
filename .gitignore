@@ -11,3 +11,8 @@ renders/*.webm
 # Mixkit 原始音频（许可不允许随源码再分发，用 node scripts/fetch-audio.mjs 取回）
 assets/audio/music/
 assets/audio/sfx/
+
+# 由 scripts/build-audio.mjs 生成的混音（同样含 Mixkit 素材，取回原始音频后重新生成）
+assets/audio/stems/
+assets/audio/score.wav
+assets/audio/score.mp3
